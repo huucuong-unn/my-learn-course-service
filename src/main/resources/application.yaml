@@ -1,0 +1,43 @@
+# my-learn-course-service/src/main/resources/application.yml
+
+server:
+  port: 8082 # Unique port for local development
+  servlet:
+    context-path: /course-service
+
+# --- Spring Data Source Configuration ---
+spring:
+  application:
+    name: course-service
+  datasource:
+    # Use the Docker Compose service name 'postgres'
+    url: jdbc:postgresql://postgres:5432/mylearndb
+    username: myuser
+    password: mypassword
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      schema: course_service
+  
+  # --- JPA/Hibernate Configuration ---
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  # --- Flyway Migration Configuration ---
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    baseline-version: 0
+    # Use a separate schema for course-service metadata
+    schemas: course_service
+
+# --- Logging Configuration ---
+logging:
+  level:
+    org.flywaydb: INFO
