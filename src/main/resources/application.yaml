@@ -4,6 +4,7 @@ server:
   port: 8082 # Unique port for local development
   servlet:
     context-path: /course-service
+  shutdown: graceful
 
 # --- Spring Data Source Configuration ---
 spring:
@@ -36,6 +37,20 @@ spring:
     baseline-version: 0
     # Use a separate schema for course-service metadata
     schemas: course_service
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # Expose only health for security; metrics/info can be added later
+        include: health
+  endpoint:
+    health:
+      # Enables /actuator/health/liveness and /actuator/health/readiness
+      probes:
+        enabled: true
+      # Shows detailed health info (useful for debugging, can be restricted in prod)
+      show-details: always
 
 # --- Logging Configuration ---
 logging:
